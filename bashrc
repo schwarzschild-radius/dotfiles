@@ -151,6 +151,15 @@ function ff {
   find . -name $1
 }
 
+udot() {
+  cd $HOME/dotfiles
+  # stash if any
+  git stash
+  git pull
+  # restore stash
+  git stash pop
+}
+
 # tmux shortcuts
 
 function ta {
@@ -187,6 +196,20 @@ function gsave {
 
 # tmux shortcuts end
 
+# AI shortcuts
+
+getclaude() {
+  sudo apt update
+  curl -fsSL https://claude.ai/install.sh | bash
+
+  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile
+  source ~/.profile
+
+  claude --version
+}
+
+# AI shortcuts end
+
 if [ -d "$HOME/.vscode-server/bin" ]; then
   export PATH="${HOME}/.vscode-server/bin/$(ls -t1 ${HOME}/.vscode-server/bin | head -n 1)/bin:${PATH}"
 fi
@@ -221,6 +244,10 @@ alias unmount_my_stuff="unmount /media/pradeep/My_Stuff"
 
 alias tf="tail -f"
 alias lerr='less -p "error:"'
+
+# Aliases - AI
+
+alias claudeo="claude --model opus"
 
 # Sourcing other files
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" > /dev/null 2>&1 && pwd)"
